@@ -50,60 +50,32 @@ add_action( 'wp_dashboard_setup', 'sv_boilerplate_remove_dashboard_widgets' );
 /**
  * Customize the WordPress admin logo
  *
+ * Hides both the Dashicon (::before) and the inline SVG, as core uses either one depending on its version.
+ *
  * @return void
  */
 function sv_boilerplate_custom_admin_logo() {
 	$icon_url = get_stylesheet_directory_uri() . '/dist/assets/theme/admin-logo.svg';
 
 	echo '<style type="text/css">
-        /* WordPress Admin Bar Logo */
-        #wpadminbar #wp-admin-bar-wp-logo {
-            width: 80px;
+        #wpadminbar #wp-toolbar #wp-admin-bar-wp-logo > .ab-item .ab-icon {
+            width: 67px;
+            height: 24px;
+            margin-right: 0;
+            background: url(' . esc_url( $icon_url ) . ') center / 67px 20px no-repeat !important;
         }
 
-        #wpadminbar #wp-admin-bar-wp-logo > .ab-item .ab-icon {
-            margin-right: 0 !important;
-            width: 100%;
+        #wpadminbar #wp-toolbar #wp-admin-bar-wp-logo > .ab-item .ab-icon::before,
+        #wpadminbar #wp-toolbar #wp-admin-bar-wp-logo > .ab-item .ab-icon svg {
+            display: none;
         }
 
-        #wpadminbar #wp-admin-bar-wp-logo > .ab-item .ab-icon:before {
-            background-image: url(' . esc_url( $icon_url ) . ') !important;
-            background-size: 67px 20px !important;
-            background-repeat: no-repeat !important;
-            background-position: center !important;
-            content: "" !important;
-            width: 67px !important;
-            height: 20px !important;
-            display: inline-block !important;
+        @media screen and (max-width: 782px) {
+            #wpadminbar #wp-toolbar #wp-admin-bar-wp-logo > .ab-item .ab-icon {
+                height: 46px;
+            }
         }
-        
-        /* Additional fallback for different WordPress versions */
-        #wpadminbar #wp-admin-bar-wp-logo .ab-icon {
-            background-image: url(' . esc_url( $icon_url ) . ') !important;
-            background-size: 20px !important;
-            background-repeat: no-repeat !important;
-            background-position: center !important;
-            width: 20px !important;
-            height: 20px !important;
-            display: inline-block !important;
-        }
-        
-        #wpadminbar #wp-admin-bar-wp-logo .ab-icon:before {
-            content: "" !important;
-        }
-        
-        /* Admin dashboard logo (WordPress 5.4+) */
-        .wp-admin .wp-admin-bar-wp-logo > .ab-item .ab-icon:before {
-            background-image: url(' . esc_url( $icon_url ) . ') !important;
-            background-size: 20px 20px !important;
-            background-repeat: no-repeat !important;
-            background-position: center !important;
-            content: "" !important;
-            width: 20px !important;
-            height: 20px !important;
-            display: inline-block !important;
-        }
-        
+
         /* Custom submenu styling */
         #wpadminbar .ab-top-secondary .menupop .ab-sub-wrapper {
             min-width: 150px;
