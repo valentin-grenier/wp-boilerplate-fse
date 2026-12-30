@@ -20,6 +20,7 @@ All notable changes to this project are documented here. Format follows
 
 ### Fixed
 
+- Admin bar logo cropped and overlapped by the WordPress icon since WordPress 7.2, which replaced the Dashicon with an inline SVG (`inc/dashboard.php`). Works on 7.1 and 7.2.
 - Stale doc references: `block.json` mentions (the theme has none — blocks register via `registerBlockType`), the `fse-boilerplate` / `arnauneprim` text-domain leftovers, and phantom `bin/cleanup.sh` / `IMPLEMENTATION.md` paths in `ARCHITECTURE.md` and `docs-sync`.
 
 ### Removed
