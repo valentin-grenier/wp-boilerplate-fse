@@ -50,21 +50,19 @@ add_action( 'wp_dashboard_setup', 'sv_boilerplate_remove_dashboard_widgets' );
 /**
  * Customize the WordPress admin logo
  *
+ * Hides both the Dashicon (::before) and the inline SVG, as core uses either one depending on its version.
+ *
  * @return void
  */
 function sv_boilerplate_custom_admin_logo() {
 	$icon_url = get_stylesheet_directory_uri() . '/dist/assets/theme/admin-logo.svg';
 
 	echo '<style type="text/css">
-        /*
-         * Admin bar logo, painted on the icon box itself. Core content is hidden:
-         * a Dashicon in ::before up to WordPress 7.1, an inline SVG since 7.2.
-         */
         #wpadminbar #wp-toolbar #wp-admin-bar-wp-logo > .ab-item .ab-icon {
             width: 67px;
             height: 24px;
             margin-right: 0;
-            background: url(' . esc_url( $icon_url ) . ') center / 67px 20px no-repeat !important; /* Core resets it with !important. */
+            background: url(' . esc_url( $icon_url ) . ') center / 67px 20px no-repeat !important;
         }
 
         #wpadminbar #wp-toolbar #wp-admin-bar-wp-logo > .ab-item .ab-icon::before,
